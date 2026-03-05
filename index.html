@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooked Books</title>
+  <meta name="description" content="Cooked Books — a four-piece rock band from Denver, Colorado. Heavy rock with introspective, nerdy lyrics. Unapologetically unoriginal.">
+  <meta property="og:title" content="Cooked Books">
+  <meta property="og:description" content="Heavy rock from Denver, CO. Cranked up to 11.">
+  <meta property="og:image" content="images/IMG_0564.JPG">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      overflow-x: hidden;
+      overflow-y: auto;
+      min-height: 100vh;
+    }
+
+    /* ── Background ── */
+    #mosaic-bg {
+      position: fixed;
+      top: -60px; left: -60px; right: -60px; bottom: -60px;
+      z-index: 0;
+      animation: warp 14s infinite linear;
+    }
+
+    #mosaic-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(1.3) brightness(0.35);
+    }
+
+    @keyframes warp {
+      0%   { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      18%  { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      20%  { transform: scale(1.015) skew(0.2deg, 0.05deg);filter: brightness(0.88) contrast(1.5) blur(0.4px); }
+      23%  { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      55%  { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      57%  { transform: scale(0.99) skew(-0.15deg, 0.1deg);filter: brightness(0.82) contrast(1.7) blur(0.6px); }
+      60%  { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      85%  { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      87%  { transform: scale(1.01) skew(0.1deg, -0.1deg); filter: brightness(0.9) contrast(1.4); }
+      89%  { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+      100% { transform: scale(1) skew(0deg, 0deg);         filter: brightness(1) contrast(1); }
+    }
+
+    /* ── Strobe overlay ── */
+    #strobe-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: white;
+      animation: strobe 5s infinite steps(1);
+    }
+
+    @keyframes strobe {
+      0%, 93%   { opacity: 0; }
+      94%, 95%  { opacity: 0.35; }
+      96%, 100% { opacity: 0; }
+    }
+
+    /* ── Main content ── */
+    main {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 4rem 1.5rem;
+    }
+
+    .content-card {
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* ── Band name ── */
+    h1 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(5rem, 16vw, 13rem);
+      color: #9AB825;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      line-height: 0.85;
+      text-align: center;
+      white-space: nowrap;
+      transform: scaleX(0.72);
+      transform-origin: center top;
+      filter: url(#drip);
+    }
+
+
+/* ── Band photo ── */
+    #band-photo {
+      max-width: min(400px, 90vw);
+      width: 100%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.9);
+      transform: rotate(-2deg);
+      display: block;
+    }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 10;
+      background: #000;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0 1.5rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    nav a:hover,
+    nav a.active { color: #9AB825; }
+
+    #contact-btn {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.12em;
+      color: #9AB825;
+      text-decoration: none;
+      border: 1.5px solid #9AB825;
+      padding: 0.25em 0.8em;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    #contact-btn:hover {
+      background: #9AB825;
+      color: #000;
+    }
+
+    #ig-link {
+      display: flex;
+      align-items: center;
+      color: #fff;
+      transition: color 0.15s;
+    }
+
+    #ig-link:hover { color: #9AB825; }
+
+    #ig-link svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* push main content below header */
+    main { padding-top: 6rem; }
+
+    /* ── Page sections ── */
+    #home {
+      display: contents;
+    }
+
+    #about {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      gap: 1.5rem;
+      padding: 2rem 1.5rem;
+    }
+
+    #about h2 {
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      color: #9AB825;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      filter: url(#drip);
+    }
+
+    #about p {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1rem, 1.8vw, 1.15rem);
+      font-weight: 500;
+      color: #fff;
+      line-height: 1.8;
+      max-width: 680px;
+      text-align: center;
+      opacity: 0.92;
+    }
+
+    /* ── Listen button ── */
+    #listen-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      font-family: 'Bebas Neue', Impact, sans-serif;
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: #000;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      background: #9AB825;
+      border: 3px solid #9AB825;
+      padding: 0.2em 0.8em 0.15em;
+      filter: url(#drip);
+      transition: opacity 0.2s;
+    }
+
+    #listen-btn:hover { opacity: 0.8; }
+
+    #listen-btn .play-icon {
+      display: inline-block;
+      width: 0;
+      height: 0;
+      border-top: 0.32em solid transparent;
+      border-bottom: 0.32em solid transparent;
+      border-left: 0.5em solid #000;
+      flex-shrink: 0;
+      margin-top: 0.05em;
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: clamp(2.8rem, 17vw, 5rem);
+        white-space: normal;
+        transform: scaleX(0.82);
+      }
+
+      header {
+        padding: 0 1rem;
+        gap: 0.5rem;
+      }
+
+      #contact-btn { font-size: 0.9rem; padding: 0.2em 0.5em; }
+
+      #about p { font-size: 1rem; padding: 0 0.5rem; }
+
+      .content-card { padding: 1rem; }
+
+      #listen-btn { font-size: clamp(1.5rem, 8vw, 2.5rem); }
+    }
+
+    /* ── Reduced motion (accessibility) ── */
+    @media (prefers-reduced-motion: reduce) {
+      #mosaic-bg, #strobe-overlay { animation: none; }
+      h1, #listen-btn, #about h2 { filter: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="mosaic-bg">
+    <img src="images/IMG_7884 Medium.jpeg" alt="">
+  </div>
+
+  <div id="strobe-overlay"></div>
+
+  <header>
+    <nav>
+      <a href="#" class="nav-link active" data-page="home">Home</a>
+      <a href="#" class="nav-link" data-page="about">About</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:1rem;">
+    <a id="contact-btn" href="mailto:Alexandersonmakesmusic@gmail.com">Contact Us</a>
+    <a id="ig-link" href="https://www.instagram.com/cookedbooks__?igsh=dWJqamUyZXdldXFn" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.97.24 2.428.403a4.92 4.92 0 0 1 1.772 1.153 4.902 4.902 0 0 1 1.153 1.772c.163.458.35 1.259.403 2.428.058 1.267.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.054 1.17-.24 1.97-.403 2.428a4.902 4.902 0 0 1-1.153 1.772 4.92 4.92 0 0 1-1.772 1.153c-.458.163-1.259.35-2.428.403-1.267.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.054-1.97-.24-2.428-.403a4.902 4.902 0 0 1-1.772-1.153A4.902 4.902 0 0 1 2.566 19.44c-.163-.458-.35-1.259-.403-2.428C2.105 15.747 2.093 15.368 2.093 12s.012-3.584.07-4.85c.054-1.17.24-1.97.403-2.428A4.902 4.902 0 0 1 3.72 2.95a4.902 4.902 0 0 1 1.772-1.153c.458-.163 1.259-.35 2.428-.403C9.184 1.337 9.563 1.325 12 1.325zm0-2.163c-3.259 0-3.667.014-4.947.072-1.277.059-2.148.261-2.913.558a6.9 6.9 0 0 0-2.522 1.643A6.9 6.9 0 0 0 .558 3.957C.261 4.722.059 5.593 0 6.87-.014 8.15 0 8.558 0 12c0 3.259.014 3.668.072 4.948.059 1.277.261 2.148.558 2.913a6.9 6.9 0 0 0 1.643 2.522 6.9 6.9 0 0 0 2.522 1.643c.765.297 1.636.499 2.913.558C8.333 24.986 8.741 25 12 25s3.668-.014 4.948-.072c1.277-.059 2.148-.261 2.913-.558a6.9 6.9 0 0 0 2.522-1.643 6.9 6.9 0 0 0 1.643-2.522c.297-.765.499-1.636.558-2.913.058-1.28.072-1.689.072-4.948 0-3.259-.014-3.667-.072-4.947-.059-1.277-.261-2.148-.558-2.913a6.9 6.9 0 0 0-1.643-2.522A6.9 6.9 0 0 0 19.861.558C19.096.261 18.225.059 16.948 0 15.668-.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+      </svg>
+    </a>
+    </div>
+  </header>
+
+  <main>
+    <div id="home">
+      <h1>Cooked Books</h1>
+      <div class="content-card">
+        <img id="band-photo" src="images/IMG_0564.JPG" alt="Cooked Books">
+        <a id="listen-btn" href="https://samply.app/p/qZg5NycXLOoNlUnGsclJ?si=C4s0xBA6YPU1hg4ScHdn777oshp1" target="_blank" rel="noopener">
+          <span class="play-icon"></span>
+          Listen Here
+        </a>
+      </div>
+    </div>
+
+    <div id="about">
+      <h2>About</h2>
+      <p>Straight out of Denver, Colorado, Cooked Books is a four-piece rock band that proudly wears its influences like a thrift store cardigan—comfortable, familiar, and definitely someone else's idea first. Specializing in heavy rock with a side of introspective, nerdy lyrics, Cooked Books isn't here to reinvent the wheel. Instead, they've put the pedal to the metal on a musical time machine set to 1994. Unapologetically unoriginal, these guys are more than happy to sound like the second coming of Weezer's Blue Album, with a dash of other 90s rock icons thrown in for good measure. If you're looking for groundbreaking, keep digging—Cooked Books is here to bring you the same old riffs, cranked up to 11, and just the way you like it.</p>
+    </div>
+  </main>
+
+  <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="drip" x="-10%" y="-10%" width="120%" height="250%">
+        <feTurbulence id="drip-turb" type="turbulence"
+          baseFrequency="0.012 0.035" numOctaves="3" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise"
+          scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <script>
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const page = link.dataset.page;
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        document.getElementById('home').style.display  = page === 'home'  ? 'contents' : 'none';
+        document.getElementById('about').style.display = page === 'about' ? 'flex'     : 'none';
+      });
+    });
+  </script>
+
+  <script>
+    const turb = document.getElementById('drip-turb');
+    let t = 0;
+    (function animateDrip() {
+      t += 0.006;
+      const freqY = 0.032 + Math.sin(t * 0.7) * 0.018 + Math.sin(t * 1.3) * 0.008;
+      const freqX = 0.010 + Math.sin(t * 0.4) * 0.005;
+      turb.setAttribute('baseFrequency', `${freqX} ${freqY}`);
+      requestAnimationFrame(animateDrip);
+    })();
+  </script>
+</body>
+</html>
